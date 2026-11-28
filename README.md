@@ -2,6 +2,8 @@
 
 TAPDECK is a branded sales dashboard for an NFC business card company. It keeps one master CRM in Notion and turns the data into a focused view of enquiries, card orders, proposals, wins, and follow-ups.
 
+Open **Sales overview** (`/sales/`) from the command center to see all-time won order value, order count, and card quantity in a larger layout. Filter by collection or sync with Notion to refresh the totals. The value and quantity totals use only fields recorded in Notion.
+
 ## Required Notion property
 Add a **Brands** property to the Master CRM as a **Multi-select**. Assign one or more brands to each lead. A lead assigned to multiple brands appears in each brand workspace.
 

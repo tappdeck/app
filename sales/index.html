@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <title>Sales Overview — TAPDECK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/sales/sales.css">
+  <script type="module" src="/sales/sales.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="/" aria-label="TappDeck command center">TAPDECK<span aria-hidden="true"> / </span></a>
+      <a class="back-link" href="/">← Command center</a>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <div>
+        <p class="label">Reporting / All time</p>
+        <h1>Sales overview</h1>
+        <p class="intro-copy">A bigger view of your won NFC card orders.</p>
+      </div>
+      <div class="controls">
+        <div class="collection">
+          <label class="label" for="collection">Collection</label>
+          <select id="collection" disabled><option value="__all__">All collections</option></select>
+        </div>
+        <button id="refresh" type="button" disabled>Sync CRM</button>
+      </div>
+    </header>
+    <p id="sync-status" class="sync-status" role="status">Connecting to Notion…</p>
+    <div id="error" class="notice" role="alert" hidden></div>
+    <div id="warning" class="notice" role="status" hidden></div>
+    <section class="scoreboard" id="scoreboard" aria-label="Sales totals" aria-busy="true">
+      <article class="score score-featured">
+        <h2 class="label">Total won order value <span class="unit">USD</span></h2>
+        <p class="figure" id="sales-value">—</p>
+        <p class="score-note" id="value-note">Based on order values recorded in Notion.</p>
+      </article>
+      <article class="score">
+        <h2 class="label">Orders won</h2>
+        <p class="figure" id="orders-won">—</p>
+      </article>
+      <article class="score">
+        <h2 class="label">Cards ordered</h2>
+        <p class="figure" id="cards-ordered">—</p>
+        <p class="score-note" id="quantity-note">Based on recorded quantities.</p>
+      </article>
+    </section>
+    <section class="ledger" aria-labelledby="orders-title">
+      <div class="ledger-heading">
+        <h2 id="orders-title">Won orders</h2>
+        <p id="order-count" class="label" role="status"></p>
+      </div>
+      <p id="empty-orders" class="empty-orders">Loading won orders…</p>
+      <ol id="orders" class="orders" hidden></ol>
+      <button id="more" class="more" type="button" hidden>Show more orders</button>
+    </section>
+  </main>
+</body>
+</html>
